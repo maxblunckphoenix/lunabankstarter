@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Humans First: home loans for people who work for themselves</title>
+  <meta name="description" content="Humans First makes one loan: the bank statement loan, for people who work for themselves and want to buy a home to live in.">
+  <link rel="icon" href="../humans-first/logo-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../humans-first/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--hf1-font);
+      color: var(--hf1-ink);
+      background: #fff;
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+    a { color: var(--hf1-green); }
+    .wrap { width: min(1120px, 100% - 3rem); margin-inline: auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 1.125rem;
+      text-decoration: none;
+      padding: 1rem 1.75rem;
+      border-radius: 999px;
+      transition: transform .15s ease, background-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--hf1-lime); outline-offset: 3px; }
+    .btn-primary { background: var(--hf1-green); color: #fff; }
+    .btn-primary:hover { background: #008f5c; }
+    .btn-ghost { color: #fff; border: 2px solid rgba(255,255,255,.5); }
+    .btn-ghost:hover { border-color: #fff; }
+
+    /* Header */
+    .site-header { background: var(--hf1-navy); }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem; padding-block: 1rem;
+    }
+    .site-header img { height: 52px; width: auto; display: block; }
+    .site-header nav { display: flex; align-items: center; gap: 1.75rem; }
+    .site-header nav a { color: #fff; text-decoration: none; font-weight: 600; }
+    .site-header nav a:hover { color: var(--hf1-lime); }
+    .site-header nav .btn { padding: .65rem 1.25rem; font-size: 1rem; }
+    .site-header nav .btn:hover { color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: var(--hf1-navy);
+      color: #fff;
+      padding-block: 6rem 7rem;
+      position: relative;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+      height: 10px; background: var(--hf1-gradient);
+    }
+    .eyebrow {
+      font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      font-size: .9rem; margin: 0 0 1.25rem;
+    }
+    .hero .eyebrow { color: rgba(255,255,255,.7); }
+    .hero h1 {
+      font-size: clamp(2.75rem, 7vw, 5.5rem);
+      line-height: 1.02;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      margin: 0 0 1.75rem;
+      max-width: 14ch;
+    }
+    .hero h1 em { font-style: normal; color: var(--hf1-lime); }
+    .hero .lede {
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      max-width: 36ch;
+      color: rgba(255,255,255,.88);
+      margin: 0 0 2.5rem;
+    }
+    .hero .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+    /* Sections */
+    section { padding-block: 6rem; }
+    h2 {
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem);
+      line-height: 1.05; font-weight: 900; letter-spacing: -.02em;
+      margin: 0 0 3rem; max-width: 18ch;
+    }
+    .eyebrow.dark { color: var(--hf1-teal); }
+
+    /* Promises */
+    .promises ol {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; gap: 3rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+    .promise-num {
+      font-size: 5rem; font-weight: 900; line-height: 1;
+      background: var(--hf1-gradient);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      display: block; margin-bottom: 1rem;
+    }
+    .promises h3 { font-size: 1.6rem; line-height: 1.2; font-weight: 900; margin: 0 0 .75rem; color: var(--hf1-navy); }
+    .promises p { margin: 0; }
+    .human-note {
+      margin-top: 4rem; padding: 1.5rem 1.75rem;
+      border-left: 6px solid var(--hf1-coral);
+      background: #fff4f0;
+      font-size: 1.25rem; font-weight: 600; color: var(--hf1-navy);
+      max-width: 46ch;
+    }
+
+    /* How it works */
+    .how { background: var(--hf1-mist); }
+    .steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .steps li {
+      counter-increment: step;
+      display: grid; grid-template-columns: 5rem 1fr; gap: 1.5rem;
+      padding-block: 2rem;
+      border-top: 2px solid rgba(3,51,77,.15);
+    }
+    .steps li:last-child { border-bottom: 2px solid rgba(3,51,77,.15); }
+    .steps li::before {
+      content: counter(step);
+      font-size: 3rem; font-weight: 900; line-height: 1; color: var(--hf1-teal);
+    }
+    .steps h3 { font-size: 1.5rem; font-weight: 900; margin: 0 0 .5rem; color: var(--hf1-navy); }
+    .steps p { margin: 0; max-width: 60ch; }
+    .term { font-weight: 800; color: var(--hf1-navy); }
+
+    /* Is this for me */
+    .fit { background: var(--hf1-navy); color: #fff; }
+    .fit .eyebrow { color: var(--hf1-lime); }
+    .fit ul { list-style: none; margin: 0 0 3.5rem; padding: 0; display: grid; gap: 1.25rem; }
+    .fit li {
+      display: grid; grid-template-columns: 2.25rem 1fr; gap: 1rem; align-items: start;
+      font-size: clamp(1.2rem, 2vw, 1.45rem); font-weight: 600;
+    }
+    .fit li::before {
+      content: ""; width: 1.6rem; height: 1.6rem; margin-top: .2rem; border-radius: 50%;
+      background: var(--hf1-green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 70% no-repeat;
+    }
+    .fit .small { color: rgba(255,255,255,.75); font-size: 1.05rem; max-width: 56ch; margin: 0 0 2.5rem; }
+
+    footer { background: var(--hf1-navy); border-top: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.7); padding-block: 2.5rem; font-size: .95rem; }
+    footer img { height: 40px; width: auto; display: block; margin-bottom: 1rem; }
+    footer p { margin: .25rem 0; }
+
+    @media (max-width: 720px) {
+      .site-header nav a:not(.btn) { display: none; }
+      .hero { padding-block: 4rem 5rem; }
+      section { padding-block: 4rem; }
+      .steps li { grid-template-columns: 3rem 1fr; gap: 1rem; }
+      .steps li::before { font-size: 2.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+      .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#top" aria-label="Humans First, home"><img src="../humans-first/logo-on-navy.svg" alt="Humans First"></a>
+      <nav aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#fit">Is this for me?</a>
+        <a class="btn btn-primary" href="apply.html">Apply</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">The bank statement loan</p>
+        <h1>Home loans for people who <em>work for themselves.</em></h1>
+        <p class="lede">Your tax returns show what your accountant could write off. Your bank statements show what your business brings in. We lend on what your bank statements show.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="apply.html">Start your application</a>
+          <a class="btn btn-ghost" href="#fit">See if it fits you</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="promises" aria-labelledby="promises-title">
+      <div class="wrap">
+        <p class="eyebrow dark">What we promise</p>
+        <h2 id="promises-title">Three promises, kept on every file.</h2>
+        <ol>
+          <li>
+            <span class="promise-num" aria-hidden="true">1</span>
+            <h3>A person reads every file.</h3>
+            <p>Software does the adding up. A person makes the decision on your loan.</p>
+          </li>
+          <li>
+            <span class="promise-num" aria-hidden="true">2</span>
+            <h3>A plain answer: yes or no, and why.</h3>
+            <p>You will know what we decided and the reason for it, in words you can use.</p>
+          </li>
+          <li>
+            <span class="promise-num" aria-hidden="true">3</span>
+            <h3>No surprises.</h3>
+            <p>We tell you what the loan costs early. It does not change without a reason, and we tell you the reason.</p>
+          </li>
+        </ol>
+        <p class="human-note">You are a person, not a pile of paperwork. Someone here will read your whole story.</p>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="eyebrow dark">How it works</p>
+        <h2 id="how-title">We work out your income from your bank statements.</h2>
+        <ol class="steps">
+          <li>
+            <div>
+              <h3>Send 12 months of business bank statements.</h3>
+              <p>The statements for the account your business is paid into, for the last twelve months.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>We add up what came in.</h3>
+              <p>We count your business's deposits. We leave out money you moved between your own accounts, and any single deposit you cannot explain.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>We take out what it costs to run your business.</h3>
+              <p>We usually take out half, for rent, supplies, payroll and the rest. What is left, divided by twelve, is your monthly income for the loan: your <span class="term">qualifying income</span>.</p>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>A person decides, and tells you why.</h3>
+              <p>An underwriter reads your file and gives you a plain yes or no. If we need something more from you, we say exactly what.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="fit" id="fit" aria-labelledby="fit-title">
+      <div class="wrap">
+        <p class="eyebrow">Is this for me?</p>
+        <h2 id="fit-title">This loan is for you if:</h2>
+        <ul>
+          <li>You have worked for yourself, in the same business, for at least two years.</li>
+          <li>Your credit score is 660 or higher.</li>
+          <li>You have not missed a rent or mortgage payment in the last twelve months.</li>
+          <li>You are buying one home, and you will live in it.</li>
+        </ul>
+        <p class="small">The loan is a 30-year fixed rate: your payment for principal and interest stays the same for all 30 years.</p>
+        <a class="btn btn-primary" href="apply.html">Start your application</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img src="../humans-first/logo-on-navy.svg" alt="Humans First">
+      <p>Humans First. Home loans for people who work for themselves.</p>
+      <p>Humans First is a made-up lender, built for teaching. It does not make real loans.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
